@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Hierarchy Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1> Memory Hierarchy Simulator</h1>
+    <p class="subtitle">Visualize CPU memory access in real-time!</p>
+    
+    <!-- CPU indicator -->
+    <div class="cpu">CPU</div>
+
+    <!-- Pyramid layers -->
+    <div class="pyramid">
+        <div class="layer" id="registers">
+            <span>Registers</span><small>1 ns</small>
+        </div>
+        <div class="layer" id="cache">
+            <span>Cache</span><small>5 ns</small>
+        </div>
+        <div class="layer" id="ram">
+            <span>RAM</span><small>100 ns</small>
+        </div>
+        <div class="layer" id="disk">
+            <span>Disk</span><small>100,000 ns</small>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <input type="number" id="memoryRequest" placeholder="Enter value 0-9" min="0" max="9">
+        <button onclick="accessMemory()">Access Memory</button>
+    </div>
+
+    <!-- Output -->
+    <div id="output" class="output"></div>
+
+    <!-- History -->
+    <div id="history" class="history">
+        <h3>Access History:</h3>
+        <ul id="historyList"></ul>
+    </div>
+
+    <!-- CPU request animation -->
+    <div id="cpuRequest" class="cpu-request"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
